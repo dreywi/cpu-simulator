@@ -1,0 +1,15 @@
+function(add_gtest name)
+    add_executable(${name} ${name}.cpp)
+    target_link_libraries(${name} PRIVATE cpu_core GTest::gtest_main)
+    target_include_directories(${name} PRIVATE
+        ${CMAKE_SOURCE_DIR}/include)
+    add_test(NAME ${name} COMMAND ${name})
+endfunction()
+
+add_gtest(test_alu)
+add_gtest(test_memory)
+add_gtest(test_register_file)
+add_gtest(test_instruction)
+add_gtest(scenario_basic_program)
+add_gtest(scenario_data_hazard)
+add_gtest(scenario_control_hazard)
